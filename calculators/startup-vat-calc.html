@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>창업지원금 자부담 계산기 · 부가가치세 간이 계산기 | 비즈머니 노트</title>
+  <meta name="description" content="총사업비와 정부지원·현금·현물 비율을 넣으면 정부지원금, 필수 현금 자부담, 현물, 별도로 준비할 부가세(여유자금)까지 바로 계산합니다. 일반과세자의 부가가치세 납부·환급 예정액도 함께 계산해 보세요.">
+  <meta name="author" content="비즈머니 노트 편집부">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://effectivenss.github.io/biz-support/calculators/startup-vat-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="비즈머니 노트">
+  <meta property="og:title" content="창업지원금 자부담 계산기 · 부가가치세 간이 계산기 | 비즈머니 노트">
+  <meta property="og:description" content="총사업비와 정부지원·현금·현물 비율로 지원금·현금 자부담·현물·부가세 여유자금을 계산하고, 일반과세자 부가가치세 납부·환급 예정액도 함께 확인하세요.">
+  <meta property="og:url" content="https://effectivenss.github.io/biz-support/calculators/startup-vat-calc.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#13294b">
+  <meta name="google-site-verification" content="13_F6ZP65KHxooLpG4L6LARoBh_chVT1f3G2mFMMhLw" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page-calc">
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">비</span>
+      <span class="brand-text"><strong>비즈머니 노트</strong><small>창업지원금·세무·B2B 실무 가이드</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#categories">카테고리</a>
+      <a href="startup-vat-calc.html" aria-current="page">계산기</a>
+      <a href="../about.html">소개</a>
+      <a class="nav-contact" href="../contact.html">광고·제휴 문의</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <section class="calc-hero">
+    <div class="container calc-hero-inner">
+      <span class="eyebrow">계산기 · 창업지원금 · 부가가치세</span>
+      <h1>창업지원금 자부담·부가가치세 간이 계산기</h1>
+      <p class="lead">총사업비와 정부지원·현금·현물 비율을 넣으면 지원금, 실제로 입금할 현금, 현물, 그리고 사업비로 쓸 수 없는 부가세 여유자금까지 한 번에 계산합니다. 일반과세자의 부가세 납부·환급 예정액도 바로 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <div class="container calc-wrap">
+    <div class="calc-shell">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">계산기 · 창업지원금 자부담·부가가치세</span>
+      </nav>
+
+      <div class="calc-tabs" role="tablist" aria-label="계산기 선택">
+        <button type="button" class="calc-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">① 창업지원금 자부담 계산기</button>
+        <button type="button" class="calc-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">② 부가가치세 간이 계산기</button>
+      </div>
+
+      <section class="calc-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="calc-grid">
+          <div class="calc-card">
+            <h2>사업비 구성 입력</h2>
+            <p class="calc-sub">2026년 창업도약·초기창업패키지 공고의 비율 구조를 기준으로 프리셋을 넣어 두었습니다. 내 사업 공고문의 비율을 직접 넣어도 됩니다.</p>
+            <div class="preset-row" role="group" aria-label="2026년 기준 비율 프리셋">
+              <button type="button" class="preset-btn is-on" data-preset="70-10-20">지방우대 비해당 70·10·20</button>
+              <button type="button" class="preset-btn" data-preset="80-10-10">우대지원 80·10·10</button>
+              <button type="button" class="preset-btn" data-preset="75-10-15">일반지역 75·10·15</button>
+              <button type="button" class="preset-btn" data-preset="90-10-0">특별지원 90·10·0</button>
+              <button type="button" class="preset-btn" data-preset="100-0-0">자부담 0% (예비창업)</button>
+            </div>
+            <div class="field">
+              <label for="t1-total">총사업비 (원)</label>
+              <input id="t1-total" type="number" inputmode="numeric" min="0" step="100000" value="100000000">
+              <p class="hint">정부지원사업비 + 현금 자부담 + 현물 자부담을 합친 금액입니다. 비율의 분모는 지원금이 아니라 총사업비입니다.</p>
+            </div>
+            <div class="field-row three">
+              <div class="field">
+                <label for="t1-gov">정부지원 비율 (%)</label>
+                <input id="t1-gov" type="number" inputmode="numeric" min="0" max="100" step="1" value="70">
+              </div>
+              <div class="field">
+                <label for="t1-cash">현금 자부담 (%)</label>
+                <input id="t1-cash" type="number" inputmode="numeric" min="0" max="100" step="1" value="10">
+              </div>
+              <div class="field">
+                <label for="t1-inkind">현물 자부담 (%)</label>
+                <input id="t1-inkind" type="number" inputmode="numeric" min="0" max="100" step="1" value="20">
+              </div>
+            </div>
+            <div class="calc-alert" id="t1-alert" hidden></div>
+            <p class="hint">현금은 총사업비의 <strong>10% 이상</strong>(하한), 현물은 <strong>20% 이하</strong>(상한)로 정한 사업이 많습니다. 금액을 바꾸면 아래 결과가 바로 다시 계산됩니다.</p>
+          </div>
+          <aside class="calc-result" aria-live="polite">
+            <p class="res-kicker">정부지원사업비 (지원금)</p>
+            <p class="res-main" id="t1-out-gov">70,000,000원</p>
+            <p class="res-note" id="t1-out-note">총사업비 100,000,000원의 70%</p>
+            <ul class="res-list">
+              <li class="res-row"><span class="k">총사업비</span><span class="v" id="t1-out-total">100,000,000원</span></li>
+              <li class="res-row"><span class="k">현금 자부담 (실제 입금)</span><span class="v" id="t1-out-cash">10,000,000원</span></li>
+              <li class="res-row"><span class="k">현물 자부담 (인건비·임차료 등)</span><span class="v" id="t1-out-inkind">20,000,000원</span></li>
+              <li class="res-row"><span class="k">별도 준비할 부가세 (여유자금)</span><span class="v" id="t1-out-vat">8,000,000원</span></li>
+              <li class="res-row is-total"><span class="k">실제로 준비할 총현금</span><span class="v" id="t1-out-cashneed">18,000,000원</span></li>
+            </ul>
+            <p class="res-note">부가세 등 사후 환급·공제되는 세액은 사업비로 집행할 수 없어(통합관리지침 제49조②) 지원금과 현금 자부담을 합친 금액의 10%를 별도 현금으로 준비해야 합니다. 일반과세자는 매입세액 공제로 돌려받을 수 있고, 면세·간이과세자는 환급되지 않을 수 있습니다.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="calc-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <div class="calc-grid">
+          <div class="calc-card">
+            <h2>매출·매입 입력</h2>
+            <p class="calc-sub">일반과세자(부가세율 10%) 기준의 간이 계산입니다. 금액을 공급가액으로 넣을지, 부가세가 포함된 총액(카드 전표·영수증 금액)으로 넣을지 먼저 고르세요.</p>
+            <div class="field">
+              <span class="label" id="t2-mode-label">입력 금액 기준</span>
+              <div class="seg" role="group" aria-labelledby="t2-mode-label">
+                <button type="button" data-mode="net" aria-pressed="true">공급가액 (부가세 별도)</button>
+                <button type="button" data-mode="gross" aria-pressed="false">부가세 포함 총액</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="t2-sales">매출 금액 (원)</label>
+              <input id="t2-sales" type="number" inputmode="numeric" min="0" step="10000" value="60000000">
+              <p class="hint" id="t2-sales-hint">공급가액 기준 — 매출세액 = 매출 × 10%</p>
+            </div>
+            <div class="field">
+              <label for="t2-purchase">매입 금액 (세금계산서 등 적격 증빙, 원)</label>
+              <input id="t2-purchase" type="number" inputmode="numeric" min="0" step="10000" value="25000000">
+              <p class="hint" id="t2-purchase-hint">공급가액 기준 — 매입세액 = 매입 × 10%</p>
+            </div>
+            <p class="hint">간이과세자는 매출 공급대가에 업종별 부가가치율(15~40%)과 10%를 곱하는 다른 방식으로 계산합니다. 이 계산기는 일반과세자의 간이 계산용입니다.</p>
+          </div>
+          <aside class="calc-result" aria-live="polite">
+            <p class="res-kicker" id="t2-out-kicker">납부할 세액</p>
+            <p class="res-main" id="t2-out-main">3,500,000원</p>
+            <p class="res-note" id="t2-out-note">매출세액 6,000,000원 − 매입세액 2,500,000원</p>
+            <ul class="res-list">
+              <li class="res-row"><span class="k">매출 공급가액</span><span class="v" id="t2-out-salesnet">60,000,000원</span></li>
+              <li class="res-row"><span class="k">매출세액 (10%)</span><span class="v" id="t2-out-salesvat">6,000,000원</span></li>
+              <li class="res-row"><span class="k">매출 부가세 포함 총액</span><span class="v" id="t2-out-salesgross">66,000,000원</span></li>
+              <li class="res-row"><span class="k">매입 공급가액</span><span class="v" id="t2-out-purnet">25,000,000원</span></li>
+              <li class="res-row"><span class="k">매입세액 (10%)</span><span class="v" id="t2-out-purvat">2,500,000원</span></li>
+              <li class="res-row is-total"><span class="k" id="t2-out-totalk">납부할 세액</span><span class="v" id="t2-out-total">3,500,000원</span></li>
+            </ul>
+            <p class="res-note">매입세액이 매출세액보다 크면 그 차액이 환급 예정 세액이 됩니다. 10월 예정고지·예정신고로 미리 낸 세액은 여기서 빼고 냅니다.</p>
+          </aside>
+        </div>
+      </section>
+
+      <p class="calc-disclaimer">모의 계산 참고용이며 실제 세액·위약금·수당은 기관·약관·개별 조건에 따라 달라질 수 있습니다. 정부지원 비율과 부가세 처리 기준은 반드시 해당 연도 공고문과 중소기업창업 지원사업 통합관리지침을 확인하세요.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>비즈머니 노트</strong>
+      <p>창업지원금과 세무·환급, 사업자 운영의 실무를 정리하는 온라인 매거진.</p>
+    </div>
+    <nav aria-label="사이트 안내">
+      <a href="startup-vat-calc.html">계산기</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../contact.html">광고·제휴 문의</a>
+      <a href="../privacy.html">개인정보·쿠키 처리방침</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="footer-contact">광고·제휴 문의: <a href="mailto:effective0209@gmail.com">effective0209@gmail.com</a></p>
+    <p class="footer-disclosure">이 사이트는 제휴 링크 및 광고(Google AdSense 등)를 통해 수수료를 받을 수 있으며, 해당 수익은 콘텐츠 제작과 운영에 사용됩니다. 제휴 링크를 이용하면 제휴사가 쿠키를 사용할 수 있습니다. © 2026 비즈머니 노트. All rights reserved.</p>
+    <p class="footer-disclaimer">본 사이트의 콘텐츠는 일반적인 정보 제공을 목적으로 하며 법률·세무·의료·보험·투자 자문이 아닙니다. 정부 공고·요금·약관은 변경될 수 있으니 최종 내용은 공식 안내를 확인하시기 바랍니다.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var pct = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+
+  /* 탭 전환 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.calc-tab'));
+  var panels = [$('panel-1'), $('panel-2')];
+  function selectTab(index) {
+    tabs.forEach(function (t, j) {
+      var on = j === index;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(i); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[next].focus();
+      selectTab(next);
+    });
+  });
+
+  /* ① 창업지원금 자부담 */
+  var t1Total = $('t1-total'), t1Gov = $('t1-gov'), t1Cash = $('t1-cash'), t1Inkind = $('t1-inkind');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+
+  function calcT1() {
+    var total = Math.max(0, num(t1Total));
+    var g = Math.max(0, num(t1Gov));
+    var c = Math.max(0, num(t1Cash));
+    var k = Math.max(0, num(t1Inkind));
+    var gov = Math.round(total * g / 100);
+    var cash = Math.round(total * c / 100);
+    var inkind = Math.round(total * k / 100);
+    var vat = Math.round((gov + cash) * 0.1);
+    var sum = g + c + k;
+    var unalloc = total - gov - cash - inkind;
+
+    $('t1-out-gov').textContent = won(gov);
+    $('t1-out-note').textContent = '총사업비 ' + won(total) + '의 ' + pct(g) + '%';
+    $('t1-out-total').textContent = won(total);
+    $('t1-out-cash').textContent = won(cash);
+    $('t1-out-inkind').textContent = won(inkind);
+    $('t1-out-vat').textContent = won(vat);
+    $('t1-out-cashneed').textContent = won(cash + vat);
+
+    var alertEl = $('t1-alert');
+    if (Math.abs(sum - 100) > 0.001) {
+      alertEl.hidden = false;
+      alertEl.textContent = '비율 합계가 ' + pct(sum) + '%입니다. 100%와 ' + pct(Math.abs(100 - sum)) + '%p 차이가 나고, 금액으로는 ' + won(Math.abs(unalloc)) + (unalloc >= 0 ? '이 어느 항목에도 배정되지 않았습니다.' : '이 초과 배정되었습니다.');
+    } else {
+      alertEl.hidden = true;
+    }
+  }
+  [t1Total, t1Gov, t1Cash, t1Inkind].forEach(function (el) {
+    el.addEventListener('input', function () {
+      presetBtns.forEach(function (b) { b.classList.remove('is-on'); });
+      calcT1();
+    });
+  });
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-preset').split('-');
+      t1Gov.value = p[0];
+      t1Cash.value = p[1];
+      t1Inkind.value = p[2];
+      presetBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      calcT1();
+    });
+  });
+  calcT1();
+
+  /* ② 부가가치세 간이 계산 */
+  var mode = 'net';
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mode]'));
+  var t2Sales = $('t2-sales'), t2Purchase = $('t2-purchase');
+
+  function calcT2() {
+    var sales = Math.max(0, num(t2Sales));
+    var purchase = Math.max(0, num(t2Purchase));
+    var salesNet, salesVat, purchaseNet, purchaseVat;
+    if (mode === 'net') {
+      salesNet = Math.round(sales);
+      salesVat = Math.round(salesNet / 10);
+      purchaseNet = Math.round(purchase);
+      purchaseVat = Math.round(purchaseNet / 10);
+    } else {
+      salesNet = Math.round(sales / 1.1);
+      salesVat = Math.round(sales) - salesNet;
+      purchaseNet = Math.round(purchase / 1.1);
+      purchaseVat = Math.round(purchase) - purchaseNet;
+    }
+    var diff = salesVat - purchaseVat;
+    var label = diff > 0 ? '납부할 세액' : (diff < 0 ? '환급 예정 세액' : '납부·환급 없음');
+    var amount = Math.abs(diff);
+
+    $('t2-out-kicker').textContent = label;
+    $('t2-out-main').textContent = diff === 0 ? '0원' : won(amount);
+    $('t2-out-note').textContent = '매출세액 ' + won(salesVat) + ' − 매입세액 ' + won(purchaseVat);
+    $('t2-out-salesnet').textContent = won(salesNet);
+    $('t2-out-salesvat').textContent = won(salesVat);
+    $('t2-out-salesgross').textContent = won(salesNet + salesVat);
+    $('t2-out-purnet').textContent = won(purchaseNet);
+    $('t2-out-purvat').textContent = won(purchaseVat);
+    $('t2-out-totalk').textContent = label;
+    $('t2-out-total').textContent = diff === 0 ? '0원' : won(amount);
+  }
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mode = btn.getAttribute('data-mode');
+      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var hint = mode === 'net'
+        ? '공급가액 기준 — 금액의 10%를 부가세로 더합니다.'
+        : '부가세 포함 총액 기준 — ÷1.1로 공급가액을 역산하고, 총액에서 공급가액을 뺀 것이 세액입니다.';
+      $('t2-sales-hint').textContent = hint;
+      $('t2-purchase-hint').textContent = hint;
+      calcT2();
+    });
+  });
+  t2Sales.addEventListener('input', calcT2);
+  t2Purchase.addEventListener('input', calcT2);
+  calcT2();
+})();
+</script>
+</body>
+</html>
