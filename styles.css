@@ -467,6 +467,7 @@ strong { font-weight: 700; }
   --hero-a: #0c1d36;
   --hero-b: #123a63;
   --hero-ink: #ffffff;
+  --hero-deg: 135deg;
   --tint-row: #f3f7f5;
   --tint-soft: #eaf1ed;
 }
