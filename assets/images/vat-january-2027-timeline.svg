@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" width="1080" height="400" role="img" aria-labelledby="vat-tl-title vat-tl-desc">
+  <title id="vat-tl-title">2027년 1월 부가가치세 확정신고 주요 일정</title>
+  <desc id="vat-tl-desc">2026년 12월 31일 제2기 과세기간 종료, 2027년 1월 11일 12월분 원천세 신고와 월합계 세금계산서 마감, 2027년 1월 25일 부가가치세 확정신고와 납부 마감.</desc>
+  <rect x="2" y="2" width="1076" height="396" rx="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="48" y="54" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="18" font-weight="700" fill="#0a6b4a" letter-spacing="1">2026년 제2기 · 2027년 1월</text>
+  <text x="48" y="98" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="29" font-weight="800" fill="#13294b">부가가치세 확정신고, 이 세 날짜만 기억하세요</text>
+  <rect x="800" y="66" width="234" height="40" rx="20" fill="#e6f6ef"/>
+  <text x="917" y="92" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="15.5" font-weight="700" fill="#0a6b4a">1월 25일은 월요일 · 기한 연장 없음</text>
+
+  <!-- 신고 기간 브래킷 -->
+  <path d="M181 188 V173 H872 V188" fill="none" stroke="#0e9f6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="330" y="146" width="392" height="36" rx="18" fill="#ffffff"/>
+  <text x="526" y="171" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="19" font-weight="700" fill="#0a6b4a">신고 기간 2027.1.1(금) ~ 1.25(월)</text>
+
+  <!-- 타임라인 -->
+  <line x1="118" y1="220" x2="905" y2="220" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 12.31 -->
+  <circle cx="150" cy="220" r="15" fill="#13294b" stroke="#ffffff" stroke-width="4"/>
+  <rect x="54" y="250" width="192" height="40" rx="20" fill="#13294b"/>
+  <text x="150" y="277" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#ffffff">2026.12.31 (목)</text>
+  <text x="150" y="322" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="700" fill="#172033">제2기 과세기간 종료</text>
+  <text x="150" y="350" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" fill="#5b6475">개인 일반 7.1~12.31</text>
+
+  <!-- 1.11 -->
+  <circle cx="480" cy="220" r="15" fill="#b08968" stroke="#ffffff" stroke-width="4"/>
+  <rect x="387" y="250" width="186" height="40" rx="20" fill="#b08968"/>
+  <text x="480" y="277" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#ffffff">2027.1.11 (월)</text>
+  <text x="480" y="322" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="21" font-weight="700" fill="#172033">원천세 신고·납부</text>
+  <text x="480" y="350" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" fill="#5b6475">12월분 · 월합계 세금계산서도 이날까지</text>
+
+  <!-- 1.25 -->
+  <circle cx="880" cy="220" r="20" fill="#0e9f6e" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="880" cy="220" r="30" fill="none" stroke="#0e9f6e" stroke-opacity="0.25" stroke-width="6"/>
+  <rect x="770" y="250" width="220" height="44" rx="22" fill="#0e9f6e"/>
+  <text x="880" y="280" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="800" fill="#ffffff">2027.1.25 (월)</text>
+  <text x="880" y="326" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="23" font-weight="800" fill="#13294b">부가가치세 확정신고·납부</text>
+  <text x="880" y="354" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="17" fill="#5b6475">개인 일반 · 간이과세자 · 법인</text>
+</svg>
