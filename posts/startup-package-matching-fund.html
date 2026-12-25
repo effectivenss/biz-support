@@ -65,7 +65,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../index.html">홈</a>
       <a href="../index.html#categories">카테고리</a>
-      <a href="../calculators/startup-vat-calc.html">계산기</a>
+      <a href="../calculators/startup-vat-calc.html?tab=startup">계산기</a>
       <a href="../about.html">소개</a>
       <a class="nav-contact" href="../contact.html">광고·제휴 문의</a>
     </nav>
@@ -121,13 +121,98 @@
 </ol>
 </div>
 
-<div class="calc-cta">
-  <div class="cta-text">
-    <strong>총사업비·현금·현물·부가세 여유자금 계산해 보기</strong>
-    <span>총사업비와 비율(70·10·20 등)을 넣으면 지원금, 필수 현금 자부담, 현물, 별도로 준비할 부가세가 한 번에 나옵니다.</span>
+<div class="ic-box" id="ic-startup">
+  <div class="ic-head">
+    <span class="ic-kicker">바로 계산 · 창업지원금 자부담</span>
+    <strong>총사업비와 비율로 지원금·현금 자부담·부가세 여유자금 바로 계산</strong>
+    <span class="ic-sub">총사업비와 비율(70·10·20 등)을 넣으면 지원금, 필수 현금 자부담, 현물, 별도로 준비할 부가세가 이 자리에서 즉시 계산됩니다.</span>
   </div>
-  <a href="../calculators/startup-vat-calc.html">직접 계산해 보기 →</a>
+  <div class="ic-body">
+    <div class="ic-inputs">
+      <div class="preset-row" role="group" aria-label="자주 쓰는 비율 프리셋">
+        <button type="button" class="preset-btn is-on" data-preset="70-10-20">70·10·20</button>
+        <button type="button" class="preset-btn" data-preset="80-10-10">80·10·10</button>
+        <button type="button" class="preset-btn" data-preset="75-10-15">75·10·15</button>
+        <button type="button" class="preset-btn" data-preset="90-10-0">90·10·0</button>
+        <button type="button" class="preset-btn" data-preset="100-0-0">자부담 0%</button>
+      </div>
+      <div class="field">
+        <label for="ics-total">총사업비 (원)</label>
+        <input id="ics-total" type="number" inputmode="numeric" min="0" step="100000" value="100000000">
+      </div>
+      <div class="field-row three">
+        <div class="field"><label for="ics-gov">정부지원 %</label><input id="ics-gov" type="number" inputmode="numeric" min="0" max="100" step="1" value="70"></div>
+        <div class="field"><label for="ics-cash">현금 %</label><input id="ics-cash" type="number" inputmode="numeric" min="0" max="100" step="1" value="10"></div>
+        <div class="field"><label for="ics-inkind">현물 %</label><input id="ics-inkind" type="number" inputmode="numeric" min="0" max="100" step="1" value="20"></div>
+      </div>
+      <div class="calc-alert" id="ics-alert" hidden></div>
+    </div>
+    <aside class="ic-result" aria-live="polite">
+      <p class="res-kicker">정부지원사업비 (지원금)</p>
+      <p class="res-main" id="ics-out-gov">70,000,000원</p>
+      <p class="res-note" id="ics-out-note">총사업비 100,000,000원의 70%</p>
+      <ul class="res-list">
+        <li class="res-row"><span class="k">현금 자부담 (실제 입금)</span><span class="v" id="ics-out-cash">10,000,000원</span></li>
+        <li class="res-row"><span class="k">현물 자부담</span><span class="v" id="ics-out-inkind">20,000,000원</span></li>
+        <li class="res-row"><span class="k">별도 준비할 부가세 (여유자금)</span><span class="v" id="ics-out-vat">8,000,000원</span></li>
+        <li class="res-row is-total"><span class="k">실제로 준비할 총현금</span><span class="v" id="ics-out-cashneed">18,000,000원</span></li>
+      </ul>
+    </aside>
+  </div>
+  <p class="ic-foot">모의 계산 참고용이며 실제 지원금·자부담은 공고문과 통합관리지침에 따라 달라질 수 있습니다. <a href="../calculators/startup-vat-calc.html?tab=startup">큰 화면 계산기로 열기 →</a></p>
 </div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var pct = function (n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR'); };
+  var totalEl = $('ics-total'), govEl = $('ics-gov'), cashEl = $('ics-cash'), inkindEl = $('ics-inkind');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('#ic-startup [data-preset]'));
+
+  function calc() {
+    var total = Math.max(0, num(totalEl));
+    var g = Math.max(0, num(govEl)), c = Math.max(0, num(cashEl)), k = Math.max(0, num(inkindEl));
+    var gov = Math.round(total * g / 100);
+    var cash = Math.round(total * c / 100);
+    var inkind = Math.round(total * k / 100);
+    var vat = Math.round((gov + cash) * 0.1);
+    var sum = g + c + k;
+    var unalloc = total - gov - cash - inkind;
+
+    $('ics-out-gov').textContent = won(gov);
+    $('ics-out-note').textContent = '총사업비 ' + won(total) + '의 ' + pct(g) + '%';
+    $('ics-out-cash').textContent = won(cash);
+    $('ics-out-inkind').textContent = won(inkind);
+    $('ics-out-vat').textContent = won(vat);
+    $('ics-out-cashneed').textContent = won(cash + vat);
+
+    var alertEl = $('ics-alert');
+    if (Math.abs(sum - 100) > 0.001) {
+      alertEl.hidden = false;
+      alertEl.textContent = '비율 합계가 ' + pct(sum) + '%입니다. 100%와 ' + pct(Math.abs(100 - sum)) + '%p 차이가 나고, 금액으로는 ' + won(Math.abs(unalloc)) + (unalloc >= 0 ? '이 어느 항목에도 배정되지 않았습니다.' : '이 초과 배정되었습니다.');
+    } else {
+      alertEl.hidden = true;
+    }
+  }
+  [totalEl, govEl, cashEl, inkindEl].forEach(function (el) {
+    el.addEventListener('input', function () {
+      presetBtns.forEach(function (b) { b.classList.remove('is-on'); });
+      calc();
+    });
+  });
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-preset').split('-');
+      govEl.value = p[0]; cashEl.value = p[1]; inkindEl.value = p[2];
+      presetBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
 
 <section id="s1">
 <h2>1. 총사업비는 세 조각으로 구성됩니다</h2>
@@ -150,10 +235,10 @@
     <tr><th>구분</th><th>자기부담 합계</th><th>현금</th><th>현물</th><th>정부지원사업비</th></tr>
   </thead>
   <tbody>
-    <tr><th>특별지원 지역 (40개 시·군)</th><td>총사업비의 10% 이상</td><td colspan="2">현금 또는 현물 10% 이상</td><td>90% 이하</td></tr>
-    <tr><th>우대지원 지역 (44개 시·군)</th><td>20% 이상</td><td>10% 이상</td><td>10% 이하</td><td>80% 이하</td></tr>
-    <tr><th>일반지역 (83개 시·군)</th><td>25% 이상</td><td>10% 이상</td><td>15% 이하</td><td>75% 이하</td></tr>
-    <tr><th>지방우대 비해당 지역 (수도권 등)</th><td>30% 이상</td><td>10% 이상</td><td>20% 이하</td><td>70% 이하</td></tr>
+    <tr><th>특별지원 지역 (40개 시·군)</th><td data-label="자기부담 합계">총사업비의 10% 이상</td><td colspan="2" data-label="현금 · 현물">현금 또는 현물 10% 이상</td><td data-label="정부지원사업비">90% 이하</td></tr>
+    <tr><th>우대지원 지역 (44개 시·군)</th><td data-label="자기부담 합계">20% 이상</td><td data-label="현금">10% 이상</td><td data-label="현물">10% 이하</td><td data-label="정부지원사업비">80% 이하</td></tr>
+    <tr><th>일반지역 (83개 시·군)</th><td data-label="자기부담 합계">25% 이상</td><td data-label="현금">10% 이상</td><td data-label="현물">15% 이하</td><td data-label="정부지원사업비">75% 이하</td></tr>
+    <tr><th>지방우대 비해당 지역 (수도권 등)</th><td data-label="자기부담 합계">30% 이상</td><td data-label="현금">10% 이상</td><td data-label="현물">20% 이하</td><td data-label="정부지원사업비">70% 이하</td></tr>
   </tbody>
 </table>
 </div>
@@ -176,9 +261,9 @@
     <tr><th>정부지원사업비</th><th>총사업비 (A ÷ 0.7)</th><th>현금 (총사업비의 10%)</th><th>현물 (총사업비의 20%)</th></tr>
   </thead>
   <tbody>
-    <tr><td>7,000만 원</td><td>1억 원</td><td>1,000만 원</td><td>2,000만 원</td></tr>
-    <tr><td>1억 2,000만 원 (2026년 평균)</td><td>약 1억 7,143만 원</td><td>약 1,714만 원</td><td>약 3,429만 원</td></tr>
-    <tr><td>2억 원 (2026년 최대)</td><td>2억 8,572만 원</td><td>2,858만 원</td><td>5,714만 원</td></tr>
+    <tr><td data-label="정부지원사업비">7,000만 원</td><td data-label="총사업비 (A ÷ 0.7)">1억 원</td><td data-label="현금 (총사업비의 10%)">1,000만 원</td><td data-label="현물 (총사업비의 20%)">2,000만 원</td></tr>
+    <tr><td data-label="정부지원사업비">1억 2,000만 원 (2026년 평균)</td><td data-label="총사업비 (A ÷ 0.7)">약 1억 7,143만 원</td><td data-label="현금 (총사업비의 10%)">약 1,714만 원</td><td data-label="현물 (총사업비의 20%)">약 3,429만 원</td></tr>
+    <tr><td data-label="정부지원사업비">2억 원 (2026년 최대)</td><td data-label="총사업비 (A ÷ 0.7)">2억 8,572만 원</td><td data-label="현금 (총사업비의 10%)">2,858만 원</td><td data-label="현물 (총사업비의 20%)">5,714만 원</td></tr>
   </tbody>
 </table>
 </div>
@@ -190,10 +275,10 @@
     <tr><th>구분</th><th class="num">총사업비</th><th class="num">정부지원사업비</th><th class="num">현금</th><th class="num">현물</th></tr>
   </thead>
   <tbody>
-    <tr><td>특별지원 지역</td><td class="num">2억 2,223만 원</td><td class="num">2억 원</td><td colspan="2" class="num">현금 또는 현물 2,223만 원</td></tr>
-    <tr><td>우대지원 지역</td><td class="num">2억 5,000만 원</td><td class="num">2억 원</td><td class="num">2,500만 원</td><td class="num">2,500만 원</td></tr>
-    <tr><td>일반지역</td><td class="num">2억 6,667만 원</td><td class="num">2억 원</td><td class="num">2,667만 원</td><td class="num">4,000만 원</td></tr>
-    <tr><td>지방우대 비해당 지역</td><td class="num">2억 8,572만 원</td><td class="num">2억 원</td><td class="num">2,858만 원</td><td class="num">5,714만 원</td></tr>
+    <tr><td data-label="구분">특별지원 지역</td><td class="num" data-label="총사업비">2억 2,223만 원</td><td class="num" data-label="정부지원사업비">2억 원</td><td colspan="2" class="num" data-label="현금 · 현물">현금 또는 현물 2,223만 원</td></tr>
+    <tr><td data-label="구분">우대지원 지역</td><td class="num" data-label="총사업비">2억 5,000만 원</td><td class="num" data-label="정부지원사업비">2억 원</td><td class="num" data-label="현금">2,500만 원</td><td class="num" data-label="현물">2,500만 원</td></tr>
+    <tr><td data-label="구분">일반지역</td><td class="num" data-label="총사업비">2억 6,667만 원</td><td class="num" data-label="정부지원사업비">2억 원</td><td class="num" data-label="현금">2,667만 원</td><td class="num" data-label="현물">4,000만 원</td></tr>
+    <tr><td data-label="구분">지방우대 비해당 지역</td><td class="num" data-label="총사업비">2억 8,572만 원</td><td class="num" data-label="정부지원사업비">2억 원</td><td class="num" data-label="현금">2,858만 원</td><td class="num" data-label="현물">5,714만 원</td></tr>
   </tbody>
 </table>
 </div>
@@ -222,11 +307,11 @@
   <caption>현물 부담 항목과 유의점</caption>
   <thead><tr><th>항목</th><th>인정 여부</th><th>유의점</th></tr></thead>
   <tbody>
-    <tr><th>대표자 본인 인건비</th><td>현물로만 가능</td><td>사업비(정부지원금)로 급여 지급 불가. 과제 수행에 따른 현물로 계상</td></tr>
-    <tr><th>참여 직원 인건비</th><td>가능</td><td>협약 시작일 이후 4대보험 가입된 기존·신규 인력, 과제참여율에 따라</td></tr>
-    <tr><th>사무실 임차료</th><td>가능</td><td>임차보증금·관리비는 사업비 집행 불가</td></tr>
-    <tr><th>보유 기자재</th><td>가능</td><td>사업 수행에 직접 쓰는 기자재에 한정, 증빙 필요</td></tr>
-    <tr><th>가족 인건비</th><td>불가</td><td>대표자의 배우자·직계존비속은 4대보험 가입 직원이어도 인건비 지급 불가</td></tr>
+    <tr><th>대표자 본인 인건비</th><td data-label="인정 여부">현물로만 가능</td><td data-label="유의점">사업비(정부지원금)로 급여 지급 불가. 과제 수행에 따른 현물로 계상</td></tr>
+    <tr><th>참여 직원 인건비</th><td data-label="인정 여부">가능</td><td data-label="유의점">협약 시작일 이후 4대보험 가입된 기존·신규 인력, 과제참여율에 따라</td></tr>
+    <tr><th>사무실 임차료</th><td data-label="인정 여부">가능</td><td data-label="유의점">임차보증금·관리비는 사업비 집행 불가</td></tr>
+    <tr><th>보유 기자재</th><td data-label="인정 여부">가능</td><td data-label="유의점">사업 수행에 직접 쓰는 기자재에 한정, 증빙 필요</td></tr>
+    <tr><th>가족 인건비</th><td data-label="인정 여부">불가</td><td data-label="유의점">대표자의 배우자·직계존비속은 4대보험 가입 직원이어도 인건비 지급 불가</td></tr>
   </tbody>
 </table>
 </div>
@@ -301,7 +386,7 @@
       <p>창업지원금과 세무·환급, 사업자 운영의 실무를 정리하는 온라인 매거진.</p>
     </div>
     <nav aria-label="사이트 안내">
-      <a href="../calculators/startup-vat-calc.html">계산기</a>
+      <a href="../calculators/startup-vat-calc.html?tab=startup">계산기</a>
       <a href="../about.html">사이트 소개</a>
       <a href="../contact.html">광고·제휴 문의</a>
       <a href="../privacy.html">개인정보·쿠키 처리방침</a>

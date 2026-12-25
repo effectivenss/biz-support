@@ -65,7 +65,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../index.html">홈</a>
       <a href="../index.html#categories">카테고리</a>
-      <a href="../calculators/startup-vat-calc.html">계산기</a>
+      <a href="../calculators/startup-vat-calc.html?tab=vat">계산기</a>
       <a href="../about.html">소개</a>
       <a class="nav-contact" href="../contact.html">광고·제휴 문의</a>
     </nav>
@@ -123,13 +123,95 @@
 </ol>
 </div>
 
-<div class="calc-cta">
-  <div class="cta-text">
-    <strong>내 매출·매입으로 부가세 납부세액 직접 계산해 보기</strong>
-    <span>공급가액만 넣으면 매출세액·매입세액·납부(환급) 예정액이 바로 나옵니다. 창업지원금 자부담 계산기도 함께 있습니다.</span>
+<div class="ic-box" id="ic-vat">
+  <div class="ic-head">
+    <span class="ic-kicker">바로 계산 · 부가가치세</span>
+    <strong>내 매출·매입으로 부가가치세 납부세액 바로 계산</strong>
+    <span class="ic-sub">금액을 바꾸면 매출세액·매입세액·납부(환급) 예정액이 이 자리에서 즉시 다시 계산됩니다. 페이지를 옮기지 않아도 됩니다.</span>
   </div>
-  <a href="../calculators/startup-vat-calc.html">직접 계산해 보기 →</a>
+  <div class="ic-body">
+    <div class="ic-inputs">
+      <div class="field">
+        <span class="label" id="icv-mode-label">입력 금액 기준</span>
+        <div class="seg" role="group" aria-labelledby="icv-mode-label">
+          <button type="button" data-mode="net" aria-pressed="true">공급가액 (부가세 별도)</button>
+          <button type="button" data-mode="gross" aria-pressed="false">부가세 포함 총액</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="icv-sales">매출 금액 (원)</label>
+          <input id="icv-sales" type="number" inputmode="numeric" min="0" step="10000" value="60000000">
+        </div>
+        <div class="field">
+          <label for="icv-purchase">매입 금액 (원)</label>
+          <input id="icv-purchase" type="number" inputmode="numeric" min="0" step="10000" value="25000000">
+        </div>
+      </div>
+      <p class="hint" id="icv-hint">공급가액 기준 — 매출세액·매입세액 모두 금액의 10%로 계산합니다.</p>
+    </div>
+    <aside class="ic-result" aria-live="polite">
+      <p class="res-kicker" id="icv-kicker">납부할 세액</p>
+      <p class="res-main" id="icv-main">3,500,000원</p>
+      <p class="res-note" id="icv-note">매출세액 6,000,000원 − 매입세액 2,500,000원</p>
+      <ul class="res-list">
+        <li class="res-row"><span class="k">매출세액 (10%)</span><span class="v" id="icv-salesvat">6,000,000원</span></li>
+        <li class="res-row"><span class="k">매입세액 (10%)</span><span class="v" id="icv-purvat">2,500,000원</span></li>
+        <li class="res-row"><span class="k">매출 부가세 포함 총액</span><span class="v" id="icv-salesgross">66,000,000원</span></li>
+        <li class="res-row is-total"><span class="k" id="icv-totalk">납부할 세액</span><span class="v" id="icv-total">3,500,000원</span></li>
+      </ul>
+      <p class="res-note">10월 예정고지·예정신고로 미리 낸 세액은 빼고 냅니다.</p>
+    </aside>
+  </div>
+  <p class="ic-foot">모의 계산 참고용이며 실제 세액은 과세 유형·매입세액 공제 여부에 따라 달라질 수 있습니다. <a href="../calculators/startup-vat-calc.html?tab=vat">큰 화면 계산기로 열기 →</a></p>
 </div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var mode = 'net';
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('#ic-vat [data-mode]'));
+  var salesEl = $('icv-sales'), purchaseEl = $('icv-purchase');
+
+  function calc() {
+    var sales = Math.max(0, num(salesEl));
+    var purchase = Math.max(0, num(purchaseEl));
+    var salesNet, salesVat, purchaseNet, purchaseVat;
+    if (mode === 'net') {
+      salesNet = Math.round(sales); salesVat = Math.round(salesNet / 10);
+      purchaseNet = Math.round(purchase); purchaseVat = Math.round(purchaseNet / 10);
+    } else {
+      salesNet = Math.round(sales / 1.1); salesVat = Math.round(sales) - salesNet;
+      purchaseNet = Math.round(purchase / 1.1); purchaseVat = Math.round(purchase) - purchaseNet;
+    }
+    var diff = salesVat - purchaseVat;
+    var label = diff > 0 ? '납부할 세액' : (diff < 0 ? '환급 예정 세액' : '납부·환급 없음');
+    $('icv-kicker').textContent = label;
+    $('icv-main').textContent = diff === 0 ? '0원' : won(Math.abs(diff));
+    $('icv-note').textContent = '매출세액 ' + won(salesVat) + ' − 매입세액 ' + won(purchaseVat);
+    $('icv-salesvat').textContent = won(salesVat);
+    $('icv-purvat').textContent = won(purchaseVat);
+    $('icv-salesgross').textContent = won(salesNet + salesVat);
+    $('icv-totalk').textContent = label;
+    $('icv-total').textContent = diff === 0 ? '0원' : won(Math.abs(diff));
+  }
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mode = btn.getAttribute('data-mode');
+      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      $('icv-hint').textContent = mode === 'net'
+        ? '공급가액 기준 — 매출세액·매입세액 모두 금액의 10%로 계산합니다.'
+        : '부가세 포함 총액 기준 — ÷1.1로 공급가액을 역산해 세액을 계산합니다.';
+      calc();
+    });
+  });
+  salesEl.addEventListener('input', calc);
+  purchaseEl.addEventListener('input', calc);
+  calc();
+})();
+</script>
 
 <div class="official-links" aria-label="공식 안내 영상·자료">
   <strong>공식 안내 영상·자료</strong>
@@ -175,12 +257,12 @@
   <caption>2026년 제2기 부가가치세 확정신고 대상</caption>
   <thead><tr><th>구분</th><th>이번 신고 대상 기간</th><th>이미 낸 세금 · 참고</th></tr></thead>
   <tbody>
-    <tr><th>개인 일반과세자</th><td>2026.7.1.~12.31. (6개월)</td><td>10월 예정고지 세액은 기납부세액으로 차감</td></tr>
-    <tr><th>법인 <small>(10월 예정신고)</small></th><td>2026.10.1.~12.31. (3개월)</td><td>7~9월분은 10월 예정신고로 이미 신고</td></tr>
-    <tr><th>법인 <small>(예정고지 대상)</small></th><td>2026.7.1.~12.31. (6개월)</td><td>직전 과세기간 공급가액 1억 5천만 원 미만 · 10월 예정고지 차감</td></tr>
-    <tr><th>간이과세자</th><td>2026.1.1.~12.31. (1년)</td><td>7월 예정부과·예정신고 세액은 차감</td></tr>
-    <tr><th>신규사업자 <small>(2026년 하반기 개업)</small></th><td>사업 개시일~2026.12.31.</td><td>계속사업자와 같은 1월 25일까지</td></tr>
-    <tr><th>폐업자</th><td>과세기간 시작일~폐업일</td><td>폐업일이 속한 달의 다음 달 25일까지</td></tr>
+    <tr><th>개인 일반과세자</th><td data-label="이번 신고 대상 기간">2026.7.1.~12.31. (6개월)</td><td data-label="이미 낸 세금 · 참고">10월 예정고지 세액은 기납부세액으로 차감</td></tr>
+    <tr><th>법인 <small>(10월 예정신고)</small></th><td data-label="이번 신고 대상 기간">2026.10.1.~12.31. (3개월)</td><td data-label="이미 낸 세금 · 참고">7~9월분은 10월 예정신고로 이미 신고</td></tr>
+    <tr><th>법인 <small>(예정고지 대상)</small></th><td data-label="이번 신고 대상 기간">2026.7.1.~12.31. (6개월)</td><td data-label="이미 낸 세금 · 참고">직전 과세기간 공급가액 1억 5천만 원 미만 · 10월 예정고지 차감</td></tr>
+    <tr><th>간이과세자</th><td data-label="이번 신고 대상 기간">2026.1.1.~12.31. (1년)</td><td data-label="이미 낸 세금 · 참고">7월 예정부과·예정신고 세액은 차감</td></tr>
+    <tr><th>신규사업자 <small>(2026년 하반기 개업)</small></th><td data-label="이번 신고 대상 기간">사업 개시일~2026.12.31.</td><td data-label="이미 낸 세금 · 참고">계속사업자와 같은 1월 25일까지</td></tr>
+    <tr><th>폐업자</th><td data-label="이번 신고 대상 기간">과세기간 시작일~폐업일</td><td data-label="이미 낸 세금 · 참고">폐업일이 속한 달의 다음 달 25일까지</td></tr>
   </tbody>
 </table>
 </div>
@@ -243,22 +325,19 @@
   <caption>일반과세자 세액 계산 예시 (설명을 위한 가정)</caption>
   <thead><tr><th>구분</th><th class="num">금액</th><th>계산</th></tr></thead>
   <tbody>
-    <tr><th>매출세액</th><td class="num">600만 원</td><td>매출 6,000만 원 × 10%</td></tr>
-    <tr><th>매입세액</th><td class="num">250만 원</td><td>매입 2,500만 원 × 10%</td></tr>
-    <tr><th>납부세액</th><td class="num">350만 원</td><td>600만 원 − 250만 원</td></tr>
-    <tr><th>예정고지 기납부세액</th><td class="num">150만 원</td><td>10월에 미리 낸 세액</td></tr>
-    <tr><th>이번에 낼 세액</th><td class="num">200만 원</td><td>350만 원 − 150만 원</td></tr>
+    <tr><th>매출세액</th><td class="num" data-label="금액">600만 원</td><td data-label="계산">매출 6,000만 원 × 10%</td></tr>
+    <tr><th>매입세액</th><td class="num" data-label="금액">250만 원</td><td data-label="계산">매입 2,500만 원 × 10%</td></tr>
+    <tr><th>납부세액</th><td class="num" data-label="금액">350만 원</td><td data-label="계산">600만 원 − 250만 원</td></tr>
+    <tr><th>예정고지 기납부세액</th><td class="num" data-label="금액">150만 원</td><td data-label="계산">10월에 미리 낸 세액</td></tr>
+    <tr><th>이번에 낼 세액</th><td class="num" data-label="금액">200만 원</td><td data-label="계산">350만 원 − 150만 원</td></tr>
   </tbody>
 </table>
 </div>
 <p>매입세액이 매출세액보다 많으면 차액이 환급세액이 됩니다. 반대로 매입세액을 공제받을 증빙이 없으면 낼 세금이 그만큼 늘어납니다.</p>
 
-<div class="calc-cta">
-  <div class="cta-text">
-    <strong>계산 예시를 내 숫자로 바꿔 보기</strong>
-    <span>매출·매입 금액을 넣으면 납부할 세액 또는 환급 예정 세액이 바로 나옵니다. 부가세 포함 총액으로 입력하는 방식도 지원합니다.</span>
-  </div>
-  <a href="../calculators/startup-vat-calc.html">직접 계산해 보기 →</a>
+<div class="ic-jump">
+  <span>이 예시를 내 숫자로 바꿔 보려면 글 맨 위의 <strong>부가가치세 계산기</strong>에서 바로 계산하세요.</span>
+  <a href="#ic-vat">↑ 위로 올라가서 바로 계산하기</a>
 </div>
 
 <h3>간이과세자 — 공급대가에 부가가치율을 곱합니다</h3>
@@ -275,9 +354,9 @@
   <caption>간이과세자 관련 기준 세 가지</caption>
   <thead><tr><th>구분</th><th>기준</th><th>뜻</th></tr></thead>
   <tbody>
-    <tr><th>간이과세자 여부</th><td><strong>직전 연도 공급대가 1억 400만 원 미만</strong></td><td>이 금액 이상이면 일반과세자로 전환합니다. 부동산임대업·과세유흥장소는 4,800만 원 미만이 기준입니다.</td></tr>
-    <tr><th>세금계산서 발급 의무</th><td><strong>직전 연도 공급대가 4,800만 원 이상</strong></td><td>세금계산서를 발급해야 합니다. 4,800만 원 미만이거나 신규 개업 사업자는 세금계산서를 발급할 수 없고, 원칙적으로 영수증을 발급합니다.</td></tr>
-    <tr><th>납부의무 면제</th><td><strong>해당 과세기간 공급대가 4,800만 원 미만</strong></td><td>낼 세금이 없을 뿐, 신고 의무는 그대로 있습니다.</td></tr>
+    <tr><th>간이과세자 여부</th><td data-label="기준"><strong>직전 연도 공급대가 1억 400만 원 미만</strong></td><td data-label="뜻">이 금액 이상이면 일반과세자로 전환합니다. 부동산임대업·과세유흥장소는 4,800만 원 미만이 기준입니다.</td></tr>
+    <tr><th>세금계산서 발급 의무</th><td data-label="기준"><strong>직전 연도 공급대가 4,800만 원 이상</strong></td><td data-label="뜻">세금계산서를 발급해야 합니다. 4,800만 원 미만이거나 신규 개업 사업자는 세금계산서를 발급할 수 없고, 원칙적으로 영수증을 발급합니다.</td></tr>
+    <tr><th>납부의무 면제</th><td data-label="기준"><strong>해당 과세기간 공급대가 4,800만 원 미만</strong></td><td data-label="뜻">낼 세금이 없을 뿐, 신고 의무는 그대로 있습니다.</td></tr>
   </tbody>
 </table>
 </div>
@@ -293,12 +372,12 @@
   <caption>간이과세자 업종별 부가가치율 (2021.7.1. 이후)</caption>
   <thead><tr><th>업종</th><th class="num">부가가치율</th></tr></thead>
   <tbody>
-    <tr><td>소매업, 재생용 재료 수집·판매업, 음식점업</td><td class="num">15%</td></tr>
-    <tr><td>제조업, 농업·임업·어업, 소화물 전문 운송업</td><td class="num">20%</td></tr>
-    <tr><td>숙박업</td><td class="num">25%</td></tr>
-    <tr><td>건설업, 운수·창고업(소화물 전문 운송업 제외), 정보통신업</td><td class="num">30%</td></tr>
-    <tr><td>금융·보험 관련 서비스업, 전문·과학·기술서비스업(인물사진·행사용 영상 촬영업 제외), 사업시설관리·사업지원·임대서비스업, 부동산 관련 서비스업, 부동산임대업</td><td class="num">40%</td></tr>
-    <tr><td>그 밖의 서비스업</td><td class="num">30%</td></tr>
+    <tr><td data-label="업종">소매업, 재생용 재료 수집·판매업, 음식점업</td><td class="num" data-label="부가가치율">15%</td></tr>
+    <tr><td data-label="업종">제조업, 농업·임업·어업, 소화물 전문 운송업</td><td class="num" data-label="부가가치율">20%</td></tr>
+    <tr><td data-label="업종">숙박업</td><td class="num" data-label="부가가치율">25%</td></tr>
+    <tr><td data-label="업종">건설업, 운수·창고업(소화물 전문 운송업 제외), 정보통신업</td><td class="num" data-label="부가가치율">30%</td></tr>
+    <tr><td data-label="업종">금융·보험 관련 서비스업, 전문·과학·기술서비스업(인물사진·행사용 영상 촬영업 제외), 사업시설관리·사업지원·임대서비스업, 부동산 관련 서비스업, 부동산임대업</td><td class="num" data-label="부가가치율">40%</td></tr>
+    <tr><td data-label="업종">그 밖의 서비스업</td><td class="num" data-label="부가가치율">30%</td></tr>
   </tbody>
 </table>
 </div>
@@ -312,17 +391,17 @@
   <caption>매입세액 공제 여부 (부가가치세법 제39조 등)</caption>
   <thead><tr><th>구분</th><th>내용</th></tr></thead>
   <tbody>
-    <tr><th>공제</th><td>세금계산서·전자세금계산서를 받은 사업용 매입</td></tr>
-    <tr><th>공제</th><td>신용카드매출전표, 지출증빙용 현금영수증 등 적격 증빙을 갖춘 매입</td></tr>
-    <tr><th>공제</th><td>면세농산물 등을 원재료로 쓴 의제매입세액(음식점업·제조업 등 일정 요건)</td></tr>
-    <tr><th>공제</th><td>세금계산서 등을 받은 간이과세자의 매입 공급대가 × 0.5%</td></tr>
-    <tr><th>불공제</th><td>세금계산서를 받지 않았거나, 필요적 기재사항이 빠졌거나 사실과 다른 경우</td></tr>
-    <tr><th>불공제</th><td>매입처별 세금계산서합계표를 내지 않았거나 잘못 적은 경우</td></tr>
-    <tr><th>불공제</th><td>사업과 직접 관련 없는 지출(개인 생활비 등)</td></tr>
-    <tr><th>불공제</th><td>개별소비세가 과세되는 승용자동차의 구입·임차·유지(운수업·자동차판매업 등 직접 영업용은 제외)</td></tr>
-    <tr><th>불공제</th><td>접대비 및 이와 유사한 비용의 지출</td></tr>
-    <tr><th>불공제</th><td>면세사업 관련 매입세액, 토지 관련 매입세액</td></tr>
-    <tr><th>불공제</th><td>사업자등록 신청 전 매입세액(공급시기가 속한 과세기간이 끝난 뒤 20일 이내에 등록을 신청한 경우 등은 예외)</td></tr>
+    <tr><th>공제</th><td data-label="내용">세금계산서·전자세금계산서를 받은 사업용 매입</td></tr>
+    <tr><th>공제</th><td data-label="내용">신용카드매출전표, 지출증빙용 현금영수증 등 적격 증빙을 갖춘 매입</td></tr>
+    <tr><th>공제</th><td data-label="내용">면세농산물 등을 원재료로 쓴 의제매입세액(음식점업·제조업 등 일정 요건)</td></tr>
+    <tr><th>공제</th><td data-label="내용">세금계산서 등을 받은 간이과세자의 매입 공급대가 × 0.5%</td></tr>
+    <tr><th>불공제</th><td data-label="내용">세금계산서를 받지 않았거나, 필요적 기재사항이 빠졌거나 사실과 다른 경우</td></tr>
+    <tr><th>불공제</th><td data-label="내용">매입처별 세금계산서합계표를 내지 않았거나 잘못 적은 경우</td></tr>
+    <tr><th>불공제</th><td data-label="내용">사업과 직접 관련 없는 지출(개인 생활비 등)</td></tr>
+    <tr><th>불공제</th><td data-label="내용">개별소비세가 과세되는 승용자동차의 구입·임차·유지(운수업·자동차판매업 등 직접 영업용은 제외)</td></tr>
+    <tr><th>불공제</th><td data-label="내용">접대비 및 이와 유사한 비용의 지출</td></tr>
+    <tr><th>불공제</th><td data-label="내용">면세사업 관련 매입세액, 토지 관련 매입세액</td></tr>
+    <tr><th>불공제</th><td data-label="내용">사업자등록 신청 전 매입세액(공급시기가 속한 과세기간이 끝난 뒤 20일 이내에 등록을 신청한 경우 등은 예외)</td></tr>
   </tbody>
 </table>
 </div>
@@ -361,12 +440,12 @@
   <caption>부가가치세 주요 가산세</caption>
   <thead><tr><th>가산세</th><th>얼마나 붙나</th></tr></thead>
   <tbody>
-    <tr><th>무신고</th><td>무신고납부세액 × 20% (부정행위는 40%)</td></tr>
-    <tr><th>과소신고·초과환급신고</th><td>과소신고납부세액 등 × 10% (부정행위는 40%)</td></tr>
-    <tr><th>납부지연</th><td>미납세액 × 0.022% × 경과일수</td></tr>
-    <tr><th>세금계산서 지연발급 · 미발급</th><td>공급가액 × 1% · 공급가액 × 2%</td></tr>
-    <tr><th>전자세금계산서 지연전송 · 미전송</th><td>공급가액 × 0.3% · 공급가액 × 0.5%</td></tr>
-    <tr><th>현금매출명세서 미제출 · 과소기재</th><td>수입금액 × 1%</td></tr>
+    <tr><th>무신고</th><td data-label="얼마나 붙나">무신고납부세액 × 20% (부정행위는 40%)</td></tr>
+    <tr><th>과소신고·초과환급신고</th><td data-label="얼마나 붙나">과소신고납부세액 등 × 10% (부정행위는 40%)</td></tr>
+    <tr><th>납부지연</th><td data-label="얼마나 붙나">미납세액 × 0.022% × 경과일수</td></tr>
+    <tr><th>세금계산서 지연발급 · 미발급</th><td data-label="얼마나 붙나">공급가액 × 1% · 공급가액 × 2%</td></tr>
+    <tr><th>전자세금계산서 지연전송 · 미전송</th><td data-label="얼마나 붙나">공급가액 × 0.3% · 공급가액 × 0.5%</td></tr>
+    <tr><th>현금매출명세서 미제출 · 과소기재</th><td data-label="얼마나 붙나">수입금액 × 1%</td></tr>
   </tbody>
 </table>
 </div>
@@ -383,11 +462,11 @@
   <caption>2027년 달라지는 부가가치세 제도</caption>
   <thead><tr><th>내용</th><th>언제부터</th></tr></thead>
   <tbody>
-    <tr><th>신용카드 등 매출세액공제 우대(1.3%, 연 1,000만 원 한도) 1년 연장</th><td>2027.12.31.까지</td></tr>
-    <tr><th>과세표준 2억 원 이하 개인 음식점 의제매입세액 우대(9/109) 2년 연장</th><td>2028.12.31.까지</td></tr>
-    <tr><th>문학관 입장료 부가가치세 면제</th><td>2027.1.1.</td></tr>
-    <tr><th>세금계산서·세금계산서합계표의 ‘작성 연월일’ → ‘공급 연월일’</th><td>2027.7.1.부터 발급분</td></tr>
-    <tr><th>월합계 세금계산서 발급기한이 공휴일·토요일 등이면 다음 영업일까지</th><td>2027.1.1.</td></tr>
+    <tr><th>신용카드 등 매출세액공제 우대(1.3%, 연 1,000만 원 한도) 1년 연장</th><td data-label="언제부터">2027.12.31.까지</td></tr>
+    <tr><th>과세표준 2억 원 이하 개인 음식점 의제매입세액 우대(9/109) 2년 연장</th><td data-label="언제부터">2028.12.31.까지</td></tr>
+    <tr><th>문학관 입장료 부가가치세 면제</th><td data-label="언제부터">2027.1.1.</td></tr>
+    <tr><th>세금계산서·세금계산서합계표의 ‘작성 연월일’ → ‘공급 연월일’</th><td data-label="언제부터">2027.7.1.부터 발급분</td></tr>
+    <tr><th>월합계 세금계산서 발급기한이 공휴일·토요일 등이면 다음 영업일까지</th><td data-label="언제부터">2027.1.1.</td></tr>
   </tbody>
 </table>
 </div>
@@ -449,7 +528,7 @@
       <p>창업지원금과 세무·환급, 사업자 운영의 실무를 정리하는 온라인 매거진.</p>
     </div>
     <nav aria-label="사이트 안내">
-      <a href="../calculators/startup-vat-calc.html">계산기</a>
+      <a href="../calculators/startup-vat-calc.html?tab=vat">계산기</a>
       <a href="../about.html">사이트 소개</a>
       <a href="../contact.html">광고·제휴 문의</a>
       <a href="../privacy.html">개인정보·쿠키 처리방침</a>

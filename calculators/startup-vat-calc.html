@@ -237,6 +237,24 @@
     });
   });
 
+  /* URL로 탭 바로 열기: ?tab=vat / #vat → ② 부가가치세, ?tab=startup / #startup → ① 창업지원금 자부담 */
+  function tabFromUrl() {
+    var map = { vat: 1, tax: 1, '부가가치세': 1, startup: 0, fund: 0, matching: 0, '지원금': 0, '창업지원금': 0 };
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) { q = ''; }
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase(); } catch (e) { h = ''; }
+    if (q && Object.prototype.hasOwnProperty.call(map, q)) return map[q];
+    if (h && Object.prototype.hasOwnProperty.call(map, h)) return map[h];
+    return -1;
+  }
+  var urlTab = tabFromUrl();
+  if (urlTab >= 0) selectTab(urlTab);
+  window.addEventListener('hashchange', function () {
+    var t = tabFromUrl();
+    if (t >= 0) selectTab(t);
+  });
+
   /* ① 창업지원금 자부담 */
   var t1Total = $('t1-total'), t1Gov = $('t1-gov'), t1Cash = $('t1-cash'), t1Inkind = $('t1-inkind');
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
