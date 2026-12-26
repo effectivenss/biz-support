@@ -222,6 +222,7 @@
   var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
   var won = function (n) {
     n = Math.round(n);
+    if (n === 0) return '0원';
     var neg = n < 0; n = Math.abs(n);
     var man = Math.floor(n / 10000), rest = n % 10000;
     var s;
@@ -326,7 +327,7 @@
       $('icy-note').textContent = '총급여 ' + won(baseInput) + ' → 근로소득금액 ' + won(base) + ' → 구간 한도 ' + won(limit);
     } else {
       $('icy-note').textContent = '사업소득금액 ' + won(base) + ' → 구간 한도 ' + won(limit) +
-        (rental > 0 ? ' · 임대업 차감 ' + Math.round(((base - rental) / base) * 100) + '%' : '');
+        (rental > 0 ? ' · 임대업 소득 차감 후 ' + Math.round(((base - rental) / base) * 100) + '% 적용' : '');
     }
 
     var msgs = [];
