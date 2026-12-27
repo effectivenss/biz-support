@@ -1406,3 +1406,6 @@ body:not(.print-body) { color: var(--ink); background: var(--bg); }
   .ad-slot:not([hidden]) { min-height: 250px; }
   .callout.tldr p.tldr-core { font-size: 1rem; padding: 10px 12px; }
 }
+
+/* 인라인 계산기: 조건부 입력 필드 숨김 (hidden 속성이 .field의 display에 덮이지 않도록) */
+.ic-box .field[hidden] { display: none !important; }
